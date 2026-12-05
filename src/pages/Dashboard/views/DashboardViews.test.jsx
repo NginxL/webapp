@@ -53,6 +53,17 @@ describe("Dashboard Views", () => {
       expect(getByText("mockTranslate(GOOGLE_ANALYTICS)")).toBeInTheDocument();
     });
 
+    it("links Infrastructure to the Errors and Health checks dashboard", () => {
+      const { getByText } = render(
+        <AdminDashboard {...defaultProps} activeTab="analytics" />,
+      );
+
+      expect(getByText("click here").closest("a")).toHaveAttribute(
+        "href",
+        "https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#dashboards/dashboard/Errors-and-Health-checks",
+      );
+    });
+
     it("triggers handleTabChange when tabs are clicked", () => {
       const handleTabChange = jest.fn();
       const { getByText } = render(
@@ -124,6 +135,21 @@ describe("Dashboard Views", () => {
       );
 
       expect(getByText("mockTranslate(INFRASTRUCTURE)")).toBeInTheDocument();
+    });
+
+    it("links Infrastructure to the Errors and Health checks dashboard", () => {
+      const { getByText } = render(
+        <SuperAdminDashboard
+          {...defaultProps}
+          activeTab="analytics"
+          getLinkState={{}}
+        />,
+      );
+
+      expect(getByText("click here").closest("a")).toHaveAttribute(
+        "href",
+        "https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#dashboards/dashboard/Errors-and-Health-checks",
+      );
     });
 
     it("triggers handleTabChange when tabs are clicked", () => {
